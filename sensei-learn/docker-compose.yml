@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sensei-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: sensei
+      POSTGRES_PASSWORD: sensei
+      POSTGRES_DB: sensei
+    volumes:
+      - sensei_pg_data:/var/lib/postgresql/data
+
+volumes:
+  sensei_pg_data:
